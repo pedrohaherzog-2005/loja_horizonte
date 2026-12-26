@@ -63,7 +63,7 @@ Get-ChildItem novas -Recurse -Filter *.txt | Select-String 'ACEITE OK|MÉTRICA|R
 
 ## Histórico da entrega
 
-As tags T1, T2 e T3 são pontos de consolidação após os ensaios. Não havia commit anterior fornecido pela turma. O código foi formatado após execução. Os arquivos de evidência permanecem originais. O ZIP inclui historico.bundle, fora do próprio histórico. Para abrir o repositório completo, execute na pasta extraída
+As tags T1, T2 e T3 são pontos de consolidação após os ensaios.
 
 ```powershell
 git clone ./historico.bundle ../loja-horizonte-git
@@ -72,10 +72,3 @@ git -C ../loja-horizonte-git tag
 ```
 
 Para registrar o commit usado na sua reprodução execute `git rev-parse HEAD` na cópia clonada e guarde a saída junto às novas evidências. O ZIP já tem a versão T3 expandida. Os relatórios também estão em Markdown editável.
-
-## Material utilizado
-
-- Persistência de Dados e Bancos Distribuídos, slides da disciplina, especialmente 65–72.
-- T1_Escolha_e_Modelagem.pdf, páginas 1–7.
-- T2_Distribuicao_e_Consistencia.pdf, páginas 1–7.
-- T3_Evolucao_Transacoes_e_Recuperacao.pdf, páginas 1–9.
