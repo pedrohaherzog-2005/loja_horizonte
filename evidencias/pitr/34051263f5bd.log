@@ -1,0 +1,16 @@
+2026-12-20 14:10:31.977 -03 [55] LOG:  starting PostgreSQL 18.7 (Debian 18.7-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-20 14:10:31.977 -03 [55] LOG:  listening on IPv4 address "127.0.0.1", port 55433
+2026-12-20 14:10:31.980 -03 [58] LOG:  database system was interrupted; last known up at 2026-12-20 14:10:30 -03
+cp: cannot stat '/workspace/scratch/ebed40e1a309/loja/acervo_aakv2u_q/00000002.history': No such file or directory
+2026-12-20 14:10:31.993 -03 [58] LOG:  starting backup recovery with redo LSN 0/2000028, checkpoint LSN 0/2000080, on timeline ID 1
+2026-12-20 14:10:32.015 -03 [58] LOG:  restored log file "000000010000000000000002" from archive
+2026-12-20 14:10:32.016 -03 [58] LOG:  starting point-in-time recovery to "lab_grupo_34051263f5bd"
+2026-12-20 14:10:32.018 -03 [58] LOG:  redo starts at 0/2000028
+2026-12-20 14:10:32.030 -03 [58] LOG:  restored log file "000000010000000000000003" from archive
+cp: cannot stat '/workspace/scratch/ebed40e1a309/loja/acervo_aakv2u_q/000000010000000000000004': No such file or directory
+2026-12-20 14:10:32.035 -03 [58] LOG:  completed backup recovery with redo LSN 0/2000028 and end LSN 0/2000120
+2026-12-20 14:10:32.036 -03 [58] LOG:  consistent recovery state reached at 0/2000120
+2026-12-20 14:10:32.036 -03 [58] LOG:  recovery stopping at restore point "lab_grupo_34051263f5bd", time 2026-12-20 14:10:31.69483-03
+2026-12-20 14:10:32.036 -03 [58] LOG:  redo done at 0/3000198 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.01 s
+2026-12-20 14:10:32.036 -03 [58] LOG:  last completed transaction was at log time 2026-12-20 14:10:31.693822-03
+2026-12-20 14:10:32.036 -03 [55] LOG:  database system is ready to accept read-only connections

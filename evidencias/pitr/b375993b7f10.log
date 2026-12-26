@@ -1,0 +1,24 @@
+2026-12-20 14:10:38.459 -03 [53] LOG:  starting PostgreSQL 18.7 (Debian 18.7-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-20 14:10:38.459 -03 [53] LOG:  listening on IPv4 address "127.0.0.1", port 55433
+2026-12-20 14:10:38.464 -03 [56] LOG:  database system was interrupted; last known up at 2026-12-20 14:10:37 -03
+cp: cannot stat '/workspace/scratch/ebed40e1a309/loja/acervo_gk12abhw/00000002.history': No such file or directory
+2026-12-20 14:10:38.475 -03 [56] LOG:  starting backup recovery with redo LSN 0/2000028, checkpoint LSN 0/2000080, on timeline ID 1
+2026-12-20 14:10:38.491 -03 [56] LOG:  restored log file "000000010000000000000002" from archive
+2026-12-20 14:10:38.491 -03 [56] LOG:  starting point-in-time recovery to "lab_grupo_b375993b7f10"
+2026-12-20 14:10:38.493 -03 [56] LOG:  redo starts at 0/2000028
+2026-12-20 14:10:38.518 -03 [56] LOG:  restored log file "000000010000000000000003" from archive
+cp: cannot stat '/workspace/scratch/ebed40e1a309/loja/acervo_gk12abhw/000000010000000000000004': No such file or directory
+2026-12-20 14:10:38.522 -03 [56] LOG:  completed backup recovery with redo LSN 0/2000028 and end LSN 0/2000120
+2026-12-20 14:10:38.522 -03 [56] LOG:  consistent recovery state reached at 0/2000120
+2026-12-20 14:10:38.522 -03 [53] LOG:  database system is ready to accept read-only connections
+2026-12-20 14:10:38.522 -03 [56] LOG:  recovery stopping at restore point "lab_grupo_b375993b7f10", time 2026-12-20 14:10:38.203299-03
+2026-12-20 14:10:38.523 -03 [56] LOG:  redo done at 0/3000198 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.02 s
+2026-12-20 14:10:38.523 -03 [56] LOG:  last completed transaction was at log time 2026-12-20 14:10:38.202761-03
+2026-12-20 14:10:38.555 -03 [56] LOG:  restored log file "000000010000000000000003" from archive
+cp: cannot stat '/workspace/scratch/ebed40e1a309/loja/acervo_gk12abhw/00000002.history': No such file or directory
+2026-12-20 14:10:38.562 -03 [56] LOG:  selected new timeline ID: 2
+cp: cannot stat '/workspace/scratch/ebed40e1a309/loja/acervo_gk12abhw/00000001.history': No such file or directory
+2026-12-20 14:10:38.575 -03 [56] LOG:  archive recovery complete
+2026-12-20 14:10:38.575 -03 [54] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-12-20 14:10:38.576 -03 [54] LOG:  checkpoint complete: wrote 2 buffers (0.0%), wrote 3 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=0.001 s, sync=0.001 s, total=0.001 s; sync files=4, longest=0.001 s, average=0.000 s; distance=16384 kB, estimate=16384 kB; lsn=0/3000200, redo lsn=0/3000200
+2026-12-20 14:10:38.577 -03 [53] LOG:  database system is ready to accept connections

@@ -1,0 +1,6 @@
+**
+!*.py
+!sql/
+!sql/**
+!fases/
+!fases/**

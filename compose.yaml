@@ -1,0 +1,37 @@
+name: loja-horizonte
+x-base: &base
+  image: horizonte:18.7
+  build: .
+  shm_size: 512mb
+  volumes:
+    - ./novas:/opt/loja/novas
+services:
+  basico:
+    <<: *base
+    profiles: [basico]
+    command: [basico]
+  hashes:
+    <<: *base
+    profiles: [hashes]
+    command: [hashes]
+  replica:
+    <<: *base
+    profiles: [replica]
+    command: [replica]
+  migracao:
+    <<: *base
+    profiles: [migracao]
+    command: [migracao]
+  saga:
+    <<: *base
+    profiles: [saga]
+    command: [saga]
+  pitr:
+    <<: *base
+    profiles: [pitr]
+    command: [pitr]
+    volumes:
+      - ./novas:/opt/loja/novas
+      - acervo:/acervo
+volumes:
+  acervo:

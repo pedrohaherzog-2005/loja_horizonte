@@ -1,0 +1,150 @@
+migracao 2026-12-20T17:09:52.567827+00:00 /tmp/horizonte_teil9wga 3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ] Linux-6.18.64-x86_64-with-glibc2.41 psycopg 3.2.12 nativo, sem imagem
+The files belonging to this database system will be owned by user "agent".
+This user must also own the server process.
+
+The database cluster will be initialized with locale "C".
+The default text search configuration will be set to "english".
+
+Data page checksums are enabled.
+
+creating directory /tmp/horizonte_teil9wga/origem ... ok
+creating subdirectories ... ok
+selecting dynamic shared memory implementation ... posix
+selecting default "max_connections" ... 100
+selecting default "shared_buffers" ... 128MB
+selecting default time zone ... America/Sao_Paulo
+creating configuration files ... ok
+running bootstrap script ... ok
+performing post-bootstrap initialization ... ok
+syncing data to disk ... ok
+
+Success. You can now start the database server using:
+
+    pg_ctl -D /tmp/horizonte_teil9wga/origem -l logfile start
+
+waiting for server to start.... done
+server started
+PostgreSQL 18.7 (Debian 18.7-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-20T17:09:53.903286+00:00 inicial v1 select id,contato_email from cliente where id in (18,42,55) order by id () [(18, 'bruno@exemplo.test'), (42, 'ana@exemplo.test')] 2.01
+2026-12-20T17:09:53.904120+00:00 inicial v1 update cliente set contato_email=%s where id=42 returning contato_email ('ana.v1@exemplo.test',) [('ana.v1@exemplo.test',)] 0.567
+Flyway OSS Edition 11.8.2 by Redgate
+
+See release notes here: https://rd.gt/416ObMi
+Database: jdbc:postgresql://127.0.0.1:55431/postgres (PostgreSQL 18.7)
+WARNING: Flyway upgrade recommended: PostgreSQL 18.7 is newer than this version of Flyway and support has not been tested. The latest supported version of PostgreSQL is 17.
+Schema history table "public"."flyway_schema_history" does not exist yet
+Successfully validated 1 migration (execution time 00:00.088s)
+Creating Schema History table "public"."flyway_schema_history" with baseline ...
+Successfully baselined schema with version: 1
+Current version of schema "public": 1
+Migrating schema "public" to version "2 - expandir"
+Successfully applied 1 migration to schema "public", now at version v2 (execution time 00:00.079s)
+2026-12-20T17:10:01.338462+00:00 expansão v1 update cliente set contato_email=%s where id=42 returning contato_email ('ana.nova@exemplo.test',) [('ana.nova@exemplo.test',)] 4.022
+2026-12-20T17:10:01.339522+00:00 expansão v1 insert into cliente values(55,'Teste',NULL) returning id,contato_email,email () [(55, None, None)] 0.459
+[(42, 'Ana', 'ana.nova@exemplo.test', 'ana.nova@exemplo.test'), (55, 'Teste', None, None)]
+lote (início exclusivo, fim inclusivo] 0 25 alteradas 25 checkpoint 25
+2026-12-20T17:10:01.380828+00:00 backfill v1 update cliente set contato_email=%s where id=42 returning contato_email ('c0@exemplo.test',) [('c0@exemplo.test',)] 0.525
+2026-12-20T17:10:01.382637+00:00 backfill v1 select id,contato_email from cliente where id in (18,42,55) order by id () [(18, 'bruno@exemplo.test'), (42, 'c0@exemplo.test'), (55, None)] 1.402
+2026-12-20T17:10:01.385505+00:00 backfill v2c select id,coalesce(email,contato_email) from cliente where id in (18,42,55) order by id () [(18, 'bruno@exemplo.test'), (42, 'c0@exemplo.test'), (55, None)] 2.462
+lote (início exclusivo, fim inclusivo] 25 50 alteradas 24 checkpoint 50
+2026-12-20T17:10:01.476911+00:00 backfill v2c update cliente set contato_email=%s where id=42 returning contato_email ('c1@exemplo.test',) [('c1@exemplo.test',)] 5.713
+2026-12-20T17:10:01.477712+00:00 backfill v1 select id,contato_email from cliente where id in (18,42,55) order by id () [(18, 'bruno@exemplo.test'), (42, 'c1@exemplo.test'), (55, None)] 0.535
+2026-12-20T17:10:01.478417+00:00 backfill v2c select id,coalesce(email,contato_email) from cliente where id in (18,42,55) order by id () [(18, 'bruno@exemplo.test'), (42, 'c1@exemplo.test'), (55, None)] 0.529
+job encerrado após dois lotes, nova sessão lê checkpoint
+lote (início exclusivo, fim inclusivo] 50 75 alteradas 24 checkpoint 75
+repetição 0
+2026-12-20T17:10:01.498474+00:00 backfill v1 update cliente set contato_email=%s where id=42 returning contato_email ('c2@exemplo.test',) [('c2@exemplo.test',)] 3.158
+2026-12-20T17:10:01.499524+00:00 backfill v1 select id,contato_email from cliente where id in (18,42,55) order by id () [(18, 'bruno@exemplo.test'), (42, 'c2@exemplo.test'), (55, None)] 0.524
+2026-12-20T17:10:01.502424+00:00 backfill v2c select id,coalesce(email,contato_email) from cliente where id in (18,42,55) order by id () [(18, 'bruno@exemplo.test'), (42, 'c2@exemplo.test'), (55, None)] 2.765
+lote (início exclusivo, fim inclusivo] 75 100 alteradas 25 checkpoint 100
+2026-12-20T17:10:01.523140+00:00 backfill v2c update cliente set contato_email=%s where id=42 returning contato_email ('c3@exemplo.test',) [('c3@exemplo.test',)] 5.321
+2026-12-20T17:10:01.524016+00:00 backfill v1 select id,contato_email from cliente where id in (18,42,55) order by id () [(18, 'bruno@exemplo.test'), (42, 'c3@exemplo.test'), (55, None)] 0.615
+2026-12-20T17:10:01.524609+00:00 backfill v2c select id,coalesce(email,contato_email) from cliente where id in (18,42,55) order by id () [(18, 'bruno@exemplo.test'), (42, 'c3@exemplo.test'), (55, None)] 0.457
+lote (início exclusivo, fim inclusivo] 100 125 alteradas 25 checkpoint 125
+2026-12-20T17:10:01.542927+00:00 backfill v1 update cliente set contato_email=%s where id=42 returning contato_email ('c4@exemplo.test',) [('c4@exemplo.test',)] 1.754
+2026-12-20T17:10:01.544282+00:00 backfill v1 select id,contato_email from cliente where id in (18,42,55) order by id () [(18, 'bruno@exemplo.test'), (42, 'c4@exemplo.test'), (55, None)] 1.108
+2026-12-20T17:10:01.548039+00:00 backfill v2c select id,coalesce(email,contato_email) from cliente where id in (18,42,55) order by id () [(18, 'bruno@exemplo.test'), (42, 'c4@exemplo.test'), (55, None)] 3.576
+lote (início exclusivo, fim inclusivo] 125 150 alteradas 25 checkpoint 150
+2026-12-20T17:10:01.582994+00:00 backfill v2c update cliente set contato_email=%s where id=42 returning contato_email ('c5@exemplo.test',) [('c5@exemplo.test',)] 1.86
+2026-12-20T17:10:01.583569+00:00 backfill v1 select id,contato_email from cliente where id in (18,42,55) order by id () [(18, 'bruno@exemplo.test'), (42, 'c5@exemplo.test'), (55, None)] 0.338
+2026-12-20T17:10:01.584313+00:00 backfill v2c select id,coalesce(email,contato_email) from cliente where id in (18,42,55) order by id () [(18, 'bruno@exemplo.test'), (42, 'c5@exemplo.test'), (55, None)] 0.581
+lote (início exclusivo, fim inclusivo] 150 175 alteradas 25 checkpoint 175
+2026-12-20T17:10:01.597727+00:00 backfill v1 update cliente set contato_email=%s where id=42 returning contato_email ('c6@exemplo.test',) [('c6@exemplo.test',)] 1.431
+2026-12-20T17:10:01.598572+00:00 backfill v1 select id,contato_email from cliente where id in (18,42,55) order by id () [(18, 'bruno@exemplo.test'), (42, 'c6@exemplo.test'), (55, None)] 0.525
+2026-12-20T17:10:01.599475+00:00 backfill v2c select id,coalesce(email,contato_email) from cliente where id in (18,42,55) order by id () [(18, 'bruno@exemplo.test'), (42, 'c6@exemplo.test'), (55, None)] 0.758
+lote (início exclusivo, fim inclusivo] 175 200 alteradas 25 checkpoint 200
+2026-12-20T17:10:01.613052+00:00 backfill v2c update cliente set contato_email=%s where id=42 returning contato_email ('c7@exemplo.test',) [('c7@exemplo.test',)] 0.483
+2026-12-20T17:10:01.613586+00:00 backfill v1 select id,contato_email from cliente where id in (18,42,55) order by id () [(18, 'bruno@exemplo.test'), (42, 'c7@exemplo.test'), (55, None)] 0.269
+2026-12-20T17:10:01.614074+00:00 backfill v2c select id,coalesce(email,contato_email) from cliente where id in (18,42,55) order by id () [(18, 'bruno@exemplo.test'), (42, 'c7@exemplo.test'), (55, None)] 0.235
+divergências esperadas 0, obtidas 0
+2026-12-20T17:10:01.615745+00:00 backfill v1 update cliente set contato_email=%s where id=42 returning contato_email (None,) [(None,)] 0.312
+divergências esperadas 0, obtidas 0
+2026-12-20T17:10:01.616468+00:00 backfill v2c update cliente set contato_email=%s where id=42 returning contato_email ('ok@exemplo.test',) [('ok@exemplo.test',)] 0.308
+divergências esperadas 0, obtidas 0
+2026-12-20T17:10:01.628568+00:00 janela1 v2c update cliente set contato_email=%s where id=42 returning contato_email ('janela00@exemplo.test',) [('janela00@exemplo.test',)] 3.382
+2026-12-20T17:10:01.630851+00:00 janela1 v2c select email from cliente where id=42 () [('janela00@exemplo.test',)] 1.998
+2026-12-20T17:10:02.755439+00:00 janela1 v2c update cliente set contato_email=%s where id=42 returning contato_email ('janela01@exemplo.test',) [('janela01@exemplo.test',)] 83.313
+2026-12-20T17:10:02.769358+00:00 janela1 v2c select email from cliente where id=42 () [('janela01@exemplo.test',)] 1.172
+2026-12-20T17:10:03.770666+00:00 janela1 v2c update cliente set contato_email=%s where id=42 returning contato_email ('janela02@exemplo.test',) [('janela02@exemplo.test',)] 0.926
+2026-12-20T17:10:03.771197+00:00 janela1 v2c select email from cliente where id=42 () [('janela02@exemplo.test',)] 0.245
+2026-12-20T17:10:04.796270+00:00 janela1 v2c update cliente set contato_email=%s where id=42 returning contato_email ('janela03@exemplo.test',) [('janela03@exemplo.test',)] 16.892
+2026-12-20T17:10:04.800867+00:00 janela1 v2c select email from cliente where id=42 () [('janela03@exemplo.test',)] 1.166
+2026-12-20T17:10:05.803173+00:00 janela1 v2c update cliente set contato_email=%s where id=42 returning contato_email ('janela04@exemplo.test',) [('janela04@exemplo.test',)] 1.872
+2026-12-20T17:10:05.803620+00:00 janela1 v2c select email from cliente where id=42 () [('janela04@exemplo.test',)] 0.195
+2026-12-20T17:10:06.826026+00:00 janela1 v2c update cliente set contato_email=%s where id=42 returning contato_email ('janela05@exemplo.test',) [('janela05@exemplo.test',)] 17.908
+2026-12-20T17:10:06.829134+00:00 janela1 v2c select email from cliente where id=42 () [('janela05@exemplo.test',)] 0.607
+2026-12-20T17:10:07.830593+00:00 janela1 v2c update cliente set contato_email=%s where id=42 returning contato_email ('janela06@exemplo.test',) [('janela06@exemplo.test',)] 0.692
+2026-12-20T17:10:07.831078+00:00 janela1 v2c select email from cliente where id=42 () [('janela06@exemplo.test',)] 0.183
+2026-12-20T17:10:08.849345+00:00 janela1 v2c update cliente set contato_email=%s where id=42 returning contato_email ('janela07@exemplo.test',) [('janela07@exemplo.test',)] 14.207
+2026-12-20T17:10:08.850616+00:00 janela1 v2c select email from cliente where id=42 () [('janela07@exemplo.test',)] 0.304
+2026-12-20T17:10:09.852079+00:00 janela1 v2c update cliente set contato_email=%s where id=42 returning contato_email ('janela08@exemplo.test',) [('janela08@exemplo.test',)] 0.65
+2026-12-20T17:10:09.853657+00:00 janela1 v2c select email from cliente where id=42 () [('janela08@exemplo.test',)] 0.35
+2026-12-20T17:10:10.885501+00:00 janela1 v2c update cliente set contato_email=%s where id=42 returning contato_email ('janela09@exemplo.test',) [('janela09@exemplo.test',)] 25.985
+2026-12-20T17:10:10.893283+00:00 janela1 v2c select email from cliente where id=42 () [('janela09@exemplo.test',)] 1.108
+2026-12-20T17:10:11.933077+00:00 retorno v1 select id,contato_email from cliente where id in (18,42,55) order by id () [(18, 'bruno@exemplo.test'), (42, 'janela09@exemplo.test'), (55, None)] 3.675
+2026-12-20T17:10:11.935187+00:00 janela2 v2c update cliente set contato_email=%s where id=42 returning contato_email ('janela10@exemplo.test',) [('janela10@exemplo.test',)] 0.511
+2026-12-20T17:10:11.935469+00:00 janela2 v2c select email from cliente where id=42 () [('janela10@exemplo.test',)] 0.089
+2026-12-20T17:10:12.967529+00:00 janela2 v2c update cliente set contato_email=%s where id=42 returning contato_email ('janela11@exemplo.test',) [('janela11@exemplo.test',)] 23.467
+2026-12-20T17:10:12.974866+00:00 janela2 v2c select email from cliente where id=42 () [('janela11@exemplo.test',)] 3.275
+2026-12-20T17:10:13.976121+00:00 janela2 v2c update cliente set contato_email=%s where id=42 returning contato_email ('janela12@exemplo.test',) [('janela12@exemplo.test',)] 0.825
+2026-12-20T17:10:13.976654+00:00 janela2 v2c select email from cliente where id=42 () [('janela12@exemplo.test',)] 0.175
+2026-12-20T17:10:14.990881+00:00 janela2 v2c update cliente set contato_email=%s where id=42 returning contato_email ('janela13@exemplo.test',) [('janela13@exemplo.test',)] 11.26
+2026-12-20T17:10:14.991763+00:00 janela2 v2c select email from cliente where id=42 () [('janela13@exemplo.test',)] 0.193
+2026-12-20T17:10:15.992609+00:00 janela2 v2c update cliente set contato_email=%s where id=42 returning contato_email ('janela14@exemplo.test',) [('janela14@exemplo.test',)] 0.541
+2026-12-20T17:10:15.994225+00:00 janela2 v2c select email from cliente where id=42 () [('janela14@exemplo.test',)] 1.3
+2026-12-20T17:10:17.007693+00:00 janela2 v2c update cliente set contato_email=%s where id=42 returning contato_email ('janela15@exemplo.test',) [('janela15@exemplo.test',)] 8.468
+2026-12-20T17:10:17.011387+00:00 janela2 v2c select email from cliente where id=42 () [('janela15@exemplo.test',)] 2.67
+2026-12-20T17:10:18.012874+00:00 janela2 v2c update cliente set contato_email=%s where id=42 returning contato_email ('janela16@exemplo.test',) [('janela16@exemplo.test',)] 0.661
+2026-12-20T17:10:18.013371+00:00 janela2 v2c select email from cliente where id=42 () [('janela16@exemplo.test',)] 0.121
+2026-12-20T17:10:19.029624+00:00 janela2 v2c update cliente set contato_email=%s where id=42 returning contato_email ('janela17@exemplo.test',) [('janela17@exemplo.test',)] 12.398
+2026-12-20T17:10:19.031049+00:00 janela2 v2c select email from cliente where id=42 () [('janela17@exemplo.test',)] 0.331
+2026-12-20T17:10:20.032544+00:00 janela2 v2c update cliente set contato_email=%s where id=42 returning contato_email ('janela18@exemplo.test',) [('janela18@exemplo.test',)] 0.902
+2026-12-20T17:10:20.032985+00:00 janela2 v2c select email from cliente where id=42 () [('janela18@exemplo.test',)] 0.201
+2026-12-20T17:10:21.044373+00:00 janela2 v2c update cliente set contato_email=%s where id=42 returning contato_email ('janela19@exemplo.test',) [('janela19@exemplo.test',)] 8.672
+2026-12-20T17:10:21.045482+00:00 janela2 v2c select email from cliente where id=42 () [('janela19@exemplo.test',)] 0.306
+divergências esperadas 0, obtidas 0
+entrada suspensa; operações sequenciais concluídas
+v2 final selecionado, escrita bloqueada até remover trigger
+Flyway OSS Edition 11.8.2 by Redgate
+
+See release notes here: https://rd.gt/416ObMi
+Database: jdbc:postgresql://127.0.0.1:55431/postgres (PostgreSQL 18.7)
+WARNING: Flyway upgrade recommended: PostgreSQL 18.7 is newer than this version of Flyway and support has not been tested. The latest supported version of PostgreSQL is 17.
+Successfully validated 3 migrations (execution time 00:00.179s)
+Current version of schema "public": 2
+Migrating schema "public" to version "3 - contrair"
+Successfully applied 1 migration to schema "public", now at version v3 (execution time 00:00.021s)
+pausa de controle s 4.867943007000008
+2026-12-20T17:10:26.924645+00:00 final v2final update cliente set email='final@exemplo.test' where id=42 returning email () [('final@exemplo.test',)] 3.086
+2026-12-20T17:10:26.926462+00:00 final v2final select email from cliente where id=42 () [('final@exemplo.test',)] 0.771
+[('1', '<< Flyway Baseline >>', True), ('2', 'expandir', True), ('3', 'contrair', True)]
+MÉTRICA inicial 2 2 0 2.01 ms
+MÉTRICA expansão 2 2 0 4.022 ms
+MÉTRICA backfill 26 26 0 5.713 ms
+MÉTRICA janela1 20 20 0 83.313 ms
+MÉTRICA retorno 1 1 0 3.675 ms
+MÉTRICA janela2 20 20 0 23.467 ms
+MÉTRICA final 2 2 0 3.086 ms
+ACEITE OK 2026-12-20T17:10:26.941977+00:00
+waiting for server to shut down.... done
+server stopped

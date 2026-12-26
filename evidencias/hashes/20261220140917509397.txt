@@ -1,0 +1,20 @@
+faixa ABC colisões 0
+mod ABC colisões 0
+mod ABCD colisões 0
+anel ABC colisões 0
+anel ABCD colisões 0
+virtual ABC colisões 0
+virtual ABCD colisões 0
+faixa ABC colisões 0
+mod ABC colisões 0
+mod ABCD colisões 0
+anel ABC colisões 0
+anel ABCD colisões 0
+virtual ABC colisões 0
+virtual ABCD colisões 0
+1000 destinos por configuração, arquivos idênticos
+['A', 'B', 'C'] ['A', 'B', 'C'] interseção universal False com dois True True
+['AB', 'AC', 'BC'] ['AB', 'AC', 'BC'] interseção universal True com dois True True
+['ABC'] ['A', 'B', 'C'] interseção universal True com dois False True
+partição {'A': 1, 'B': 1, 'C': 0}
+ACEITE OK 2026-12-20T17:09:17.528145+00:00

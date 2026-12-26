@@ -1,0 +1,6 @@
+2026-12-20 14:08:32.786 -03 [30] LOG:  starting PostgreSQL 18.7 (Debian 18.7-1.pgdg13+2) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+2026-12-20 14:08:32.787 -03 [30] LOG:  listening on IPv4 address "127.0.0.1", port 55431
+2026-12-20 14:08:32.787 -03 [30] LOG:  could not create Unix socket for address "/tmp/horizonte_g0kyp448/.s.PGSQL.55431": Operation not permitted
+2026-12-20 14:08:32.787 -03 [30] WARNING:  could not create Unix-domain socket in directory "/tmp/horizonte_g0kyp448"
+2026-12-20 14:08:32.787 -03 [30] FATAL:  could not create any Unix-domain sockets
+2026-12-20 14:08:32.787 -03 [30] LOG:  database system is shut down
